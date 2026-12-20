@@ -1,0 +1,4 @@
+# Raspberry Pi side: only these two third-party packages are needed.
+# (The Pi already had NumPy 2.2.4 and Pillow 11.1.0 at run time.)
+numpy>=2.0
+Pillow>=10.0

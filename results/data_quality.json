@@ -1,0 +1,108 @@
+{
+  "input": "/home/djh/projects/ProjectSem3_2025/data/raw/soil_moisture_simulated.csv",
+  "rows": 337,
+  "duplicates": 0,
+  "missing": {
+    "soil_moisture_pct": 5,
+    "air_temperature_c": 2,
+    "air_humidity_pct": 2
+  },
+  "outliers": {
+    "method": "rolling median (window 5) residual; threshold max(4.0, 4*1.4826*MAD)",
+    "mad": 0.02,
+    "threshold": 4.0,
+    "count": 4,
+    "indices": [
+      31,
+      89,
+      148,
+      223
+    ],
+    "timestamps": [
+      "2026-12-21 07:30:00",
+      "2026-12-22 12:30:00",
+      "2026-12-23 18:00:00",
+      "2026-12-25 07:30:00"
+    ],
+    "values": [
+      98.6,
+      1.8,
+      99.0,
+      1.1
+    ]
+  },
+  "denoising": "3-point median filter, then 5-point centred moving average (soil moisture only)",
+  "normalization": {
+    "soil_moisture_pct_clean": {
+      "min": 19.0183,
+      "max": 73.5617
+    },
+    "air_temperature_c": {
+      "min": 13.81,
+      "max": 24.84
+    },
+    "air_humidity_pct": {
+      "min": 48.66,
+      "max": 75.62
+    }
+  },
+  "statistics": {
+    "soil_moisture_pct_raw_observed": {
+      "n": 332,
+      "mean": 37.4213,
+      "std": 16.1204,
+      "min": 1.1,
+      "q1": 23.9575,
+      "median": 32.78,
+      "q3": 48.5375,
+      "max": 99.0
+    },
+    "soil_moisture_pct_clean": {
+      "n": 337,
+      "mean": 37.2873,
+      "std": 15.2178,
+      "min": 19.0183,
+      "q1": 23.878,
+      "median": 32.822,
+      "q3": 48.224,
+      "max": 73.5617
+    },
+    "air_temperature_c": {
+      "n": 337,
+      "mean": 19.4162,
+      "std": 3.287,
+      "min": 13.81,
+      "q1": 16.22,
+      "median": 19.43,
+      "q3": 22.51,
+      "max": 24.84
+    },
+    "air_humidity_pct": {
+      "n": 337,
+      "mean": 61.9904,
+      "std": 8.5577,
+      "min": 48.66,
+      "q1": 53.41,
+      "median": 61.88,
+      "q3": 70.78,
+      "max": 75.62
+    }
+  },
+  "splits": {
+    "train": {
+      "n": 202,
+      "start": "2026-12-20 16:00:00",
+      "end": "2026-12-24 20:30:00"
+    },
+    "val": {
+      "n": 67,
+      "start": "2026-12-24 21:00:00",
+      "end": "2026-12-26 06:00:00"
+    },
+    "test": {
+      "n": 68,
+      "start": "2026-12-26 06:30:00",
+      "end": "2026-12-27 16:00:00"
+    }
+  }
+}
