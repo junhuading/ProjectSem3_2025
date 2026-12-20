@@ -1,0 +1,37 @@
+==> [1/5] simulate data
+Wrote /home/djh/projects/ProjectSem3_2025/data/raw/soil_moisture_simulated.csv (337 rows, 30-min interval, 7 days)
+simulated moisture range: 1.1 .. 99.0 % (observed with spikes; valid=332)
+missing=[44, 112, 207, 266, 300]  up-spikes=[31, 148]  down-spikes=[89, 223]
+temperature range: 13.8 .. 24.8 C; RH range: 48.7 .. 75.6 %
+==> [2/5] preprocess + EDA
+Processed 337 rows -> /home/djh/projects/ProjectSem3_2025/data/processed/soil_moisture_processed.csv
+missing (soil/temp/RH): 5/2/2
+outliers detected: 4 at ['2026-12-21 07:30:00', '2026-12-22 12:30:00', '2026-12-23 18:00:00', '2026-12-25 07:30:00']
+normalization ranges (full series): soil 19.02..73.56 temp 13.81..24.84 RH 48.66..75.62
+splits: {'train': {'n': 202, 'start': '2026-12-20 16:00:00', 'end': '2026-12-24 20:30:00'}, 'val': {'n': 67, 'start': '2026-12-24 21:00:00', 'end': '2026-12-26 06:00:00'}, 'test': {'n': 68, 'start': '2026-12-26 06:30:00', 'end': '2026-12-27 16:00:00'}}
+clean stats: {'n': 337, 'mean': 37.2873, 'std': 15.2178, 'min': 19.0183, 'q1': 23.878, 'median': 32.822, 'q3': 48.224, 'max': 73.5617}
+==> [3/5] linear regression
+train: n=155  MAE=0.445 pct-pts  RMSE=0.516  R2=0.9961
+val  : n= 67  MAE=0.427 pct-pts  RMSE=0.478  R2=0.9142
+test : n= 68  MAE=0.489 pct-pts  RMSE=0.587  R2=0.6936
+Wrote /home/djh/projects/ProjectSem3_2025/results/predictions_linear.csv, metrics_linear.json and fig04.
+==> [4/5] LSTM (NumPy)
+windows: total=290  train=155  val=67  test=68  input=(24, 1)  hidden=32
+epoch   1  train_mse=0.006724  val_mse=0.017765  best=0.017765@1
+epoch  25  train_mse=0.000291  val_mse=0.000615  best=0.000393@16
+epoch  50  train_mse=0.000673  val_mse=0.002019  best=0.000178@31
+epoch  75  train_mse=0.000357  val_mse=0.000158  best=0.000151@73
+epoch 100  train_mse=0.000269  val_mse=0.000171  best=0.000127@89
+epoch 125  train_mse=0.000205  val_mse=0.002822  best=0.000127@89
+early stop at epoch 149; best epoch 89
+train: n=155  MAE=1.124 pct-pts  RMSE=1.339  R2=0.9738
+val  : n= 67  MAE=0.544 pct-pts  RMSE=0.614  R2=0.8587
+test : n= 68  MAE=0.610 pct-pts  RMSE=0.731  R2=0.5251
+Wrote predictions_lstm.csv, metrics_lstm.json, lstm_history.csv, models/lstm_weights.npz
+==> [5/5] evaluate + comparison figures
+persistence        test: MAE=1.314 pct-pts  RMSE=1.507  R2=-1.0194  n=68
+linear_regression  test: MAE=0.489 pct-pts  RMSE=0.587  R2=0.6936  n=68
+lstm_numpy         test: MAE=0.610 pct-pts  RMSE=0.731  R2=0.5251  n=68
+Wrote results/metrics.json, model_comparison.csv/.md, fig05, fig06, fig07.
+
+All done.  See results/model_comparison.md and figures/.
