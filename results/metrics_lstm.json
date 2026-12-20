@@ -1,0 +1,34 @@
+{
+  "model": "LSTM (NumPy from scratch)",
+  "input": "normalised soil moisture, 24 steps (12 h)",
+  "output": "normalised soil moisture at t+24 steps (12 h)",
+  "hidden_dim": 32,
+  "epochs_run": 149,
+  "best_epoch": 89,
+  "best_val_mse": 0.00012675,
+  "lr": 0.01,
+  "batch_size": 32,
+  "patience": 60,
+  "seed": 20261220,
+  "split_metrics": {
+    "train": {
+      "mae_pct": 1.1244,
+      "rmse_pct": 1.339,
+      "r2": 0.9738,
+      "n": 155
+    },
+    "val": {
+      "mae_pct": 0.5436,
+      "rmse_pct": 0.6141,
+      "r2": 0.8587,
+      "n": 67
+    },
+    "test": {
+      "mae_pct": 0.6096,
+      "rmse_pct": 0.7306,
+      "r2": 0.5251,
+      "n": 68
+    }
+  },
+  "history_file": "results/lstm_history.csv"
+}

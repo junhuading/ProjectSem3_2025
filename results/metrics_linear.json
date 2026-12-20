@@ -1,0 +1,46 @@
+{
+  "model": "multiple_linear_regression",
+  "target": "soil_moisture_norm at t+12h",
+  "feature_names": [
+    "soil_moisture_norm(t)",
+    "soil_moisture_norm(t-1h)",
+    "soil_moisture_norm(t-3h)",
+    "soil_moisture_norm(t-6h)",
+    "sin(hour)",
+    "cos(hour)",
+    "intercept"
+  ],
+  "coefficients": {
+    "soil_moisture_norm(t)": 0.255902,
+    "soil_moisture_norm(t-1h)": 0.053479,
+    "soil_moisture_norm(t-3h)": 0.18207,
+    "soil_moisture_norm(t-6h)": 0.326937,
+    "sin(hour)": -0.005378,
+    "cos(hour)": 0.017456,
+    "intercept": -0.022554
+  },
+  "split_metrics": {
+    "train": {
+      "mae_pct": 0.4454,
+      "rmse_pct": 0.5163,
+      "r2": 0.9961,
+      "n": 155
+    },
+    "val": {
+      "mae_pct": 0.4272,
+      "rmse_pct": 0.4783,
+      "r2": 0.9142,
+      "n": 67
+    },
+    "test": {
+      "mae_pct": 0.489,
+      "rmse_pct": 0.5868,
+      "r2": 0.6936,
+      "n": 68
+    }
+  },
+  "denormalization": {
+    "soil_min": 19.0183,
+    "soil_max": 73.5617
+  }
+}

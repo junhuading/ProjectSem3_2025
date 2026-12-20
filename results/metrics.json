@@ -1,0 +1,163 @@
+{
+  "task": "12-hour-ahead soil moisture prediction (normalised, then back-transformed to % VWC)",
+  "window_steps": 24,
+  "window_minutes": 720,
+  "horizon_steps": 24,
+  "horizon_minutes": 720,
+  "split": {
+    "train": 155,
+    "val": 67,
+    "test": 68
+  },
+  "note": "R^2 is reported on a low-variance dry-end test window; MAE/RMSE in soil-moisture percentage points are the primary comparison.",
+  "models": {
+    "persistence": {
+      "split_metrics": {
+        "train": {
+          "mae_pct": 4.9691,
+          "rmse_pct": 5.3266,
+          "r2": 0.5848,
+          "n": 155
+        },
+        "val": {
+          "mae_pct": 2.2531,
+          "rmse_pct": 2.5105,
+          "r2": -1.3621,
+          "n": 67
+        },
+        "test": {
+          "mae_pct": 1.314,
+          "rmse_pct": 1.5066,
+          "r2": -1.0194,
+          "n": 68
+        }
+      }
+    },
+    "linear_regression": {
+      "split_metrics": {
+        "train": {
+          "mae_pct": 0.4454,
+          "rmse_pct": 0.5163,
+          "r2": 0.9961,
+          "n": 155
+        },
+        "val": {
+          "mae_pct": 0.4272,
+          "rmse_pct": 0.4783,
+          "r2": 0.9142,
+          "n": 67
+        },
+        "test": {
+          "mae_pct": 0.489,
+          "rmse_pct": 0.5868,
+          "r2": 0.6936,
+          "n": 68
+        }
+      }
+    },
+    "lstm_numpy": {
+      "split_metrics": {
+        "train": {
+          "mae_pct": 1.1244,
+          "rmse_pct": 1.339,
+          "r2": 0.9738,
+          "n": 155
+        },
+        "val": {
+          "mae_pct": 0.5436,
+          "rmse_pct": 0.6141,
+          "r2": 0.8587,
+          "n": 67
+        },
+        "test": {
+          "mae_pct": 0.6096,
+          "rmse_pct": 0.7306,
+          "r2": 0.5251,
+          "n": 68
+        }
+      }
+    }
+  },
+  "model_metadata": {
+    "linear": {
+      "model": "multiple_linear_regression",
+      "target": "soil_moisture_norm at t+12h",
+      "feature_names": [
+        "soil_moisture_norm(t)",
+        "soil_moisture_norm(t-1h)",
+        "soil_moisture_norm(t-3h)",
+        "soil_moisture_norm(t-6h)",
+        "sin(hour)",
+        "cos(hour)",
+        "intercept"
+      ],
+      "coefficients": {
+        "soil_moisture_norm(t)": 0.255902,
+        "soil_moisture_norm(t-1h)": 0.053479,
+        "soil_moisture_norm(t-3h)": 0.18207,
+        "soil_moisture_norm(t-6h)": 0.326937,
+        "sin(hour)": -0.005378,
+        "cos(hour)": 0.017456,
+        "intercept": -0.022554
+      },
+      "split_metrics": {
+        "train": {
+          "mae_pct": 0.4454,
+          "rmse_pct": 0.5163,
+          "r2": 0.9961,
+          "n": 155
+        },
+        "val": {
+          "mae_pct": 0.4272,
+          "rmse_pct": 0.4783,
+          "r2": 0.9142,
+          "n": 67
+        },
+        "test": {
+          "mae_pct": 0.489,
+          "rmse_pct": 0.5868,
+          "r2": 0.6936,
+          "n": 68
+        }
+      },
+      "denormalization": {
+        "soil_min": 19.0183,
+        "soil_max": 73.5617
+      }
+    },
+    "lstm": {
+      "model": "LSTM (NumPy from scratch)",
+      "input": "normalised soil moisture, 24 steps (12 h)",
+      "output": "normalised soil moisture at t+24 steps (12 h)",
+      "hidden_dim": 32,
+      "epochs_run": 149,
+      "best_epoch": 89,
+      "best_val_mse": 0.00012675,
+      "lr": 0.01,
+      "batch_size": 32,
+      "patience": 60,
+      "seed": 20261220,
+      "split_metrics": {
+        "train": {
+          "mae_pct": 1.1244,
+          "rmse_pct": 1.339,
+          "r2": 0.9738,
+          "n": 155
+        },
+        "val": {
+          "mae_pct": 0.5436,
+          "rmse_pct": 0.6141,
+          "r2": 0.8587,
+          "n": 67
+        },
+        "test": {
+          "mae_pct": 0.6096,
+          "rmse_pct": 0.7306,
+          "r2": 0.5251,
+          "n": 68
+        }
+      },
+      "history_file": "results/lstm_history.csv"
+    }
+  }
+}

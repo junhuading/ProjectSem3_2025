@@ -1,0 +1,10 @@
+model,split,n,mae_pct,rmse_pct,r2
+persistence,train,155,4.9691,5.3266,0.5848
+persistence,val,67,2.2531,2.5105,-1.3621
+persistence,test,68,1.314,1.5066,-1.0194
+linear_regression,train,155,0.4454,0.5163,0.9961
+linear_regression,val,67,0.4272,0.4783,0.9142
+linear_regression,test,68,0.489,0.5868,0.6936
+lstm_numpy,train,155,1.1244,1.339,0.9738
+lstm_numpy,val,67,0.5436,0.6141,0.8587
+lstm_numpy,test,68,0.6096,0.7306,0.5251
