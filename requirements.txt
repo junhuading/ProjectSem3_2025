@@ -1,4 +1,9 @@
-# Raspberry Pi side: only these two third-party packages are needed.
+# Modelling pipeline: only these two third-party packages are needed.
 # (The Pi already had NumPy 2.2.4 and Pillow 11.1.0 at run time.)
 numpy>=2.0
 Pillow>=10.0
+
+# Real FC-28 sensor reader (src/soil_sensor.py):
+#   gpiozero is preinstalled on Raspberry Pi OS and is used for the digital DO
+#   path on GPIO17. smbus2 is optional and only needed for the ADS1115 analog
+#   path (not tested in this run).
